@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduSex | CECyTEM Plantel Villa Victoria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+    <div>
+      <span class="brand">CECyTEM</span>
+      <span class="ms-2">Plantel Villa Victoria</span>
+      <div class="small">Proyecto educativo EduSex</div>
+    </div>
+
+    <div class="d-flex gap-2 align-items-center">
+      <span id="estadoSesion" class="small">No has iniciado sesión</span>
+      <a class="btn btn-light btn-sm" href="login.html" id="accesoBtn">Iniciar sesión</a>
+      <button class="btn btn-outline-light btn-sm d-none" id="salirBtn">Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main class="container py-4">
+ <section class="hero p-4 p-md-5 mb-4">
+
+  <div class="hero-contenido">
+
+    <div class="hero-texto">
+      <span class="eyebrow">INFORMACIÓN Y PREVENCIÓN</span>
+
+      <h1>Decide tu futuro, cuida tu presente.</h1>
+
+      <p class="lead mb-3">
+        Infórmate, conoce tus opciones y toma decisiones responsables.
+      </p>
+
+      <p class="mb-0">
+        Este espacio educativo ofrece información general sobre salud sexual y reproductiva,
+        derechos, prevención y servicios de orientación.
+      </p>
+    </div>
+
+    <div class="hero-imagen">
+      <img src="VILLA VICTORIA.jpg" alt="Villa Victoria">
+    </div>
+
+  </div>
+
+ </section>
+
+
+  <div id="contenidoProtegido" class="d-none">
+
+    <nav class="nav nav-pills flex-wrap gap-2 mb-4" id="menuModulos">
+      <nav class="menu">
+        <a href="informacion.html">¿Qué es?</a>
+        <a href="metodos.html">Métodos anticonceptivos</a>
+        <a href="campaña.html">Campaña</a>
+        <a href="galeria.html">Galería</a>
+        <a href="chatbot.html">Chatbot</a>
+
+      </nav>
+      <button class="nav-link active" data-target="normativa">
+        Normativa e institución
+      </button>
+
+      <button class="nav-link" data-target="mitos">
+        Mitos y realidades
+      </button>
+
+      <button class="nav-link" data-target="estadisticas">
+        Estadísticas e impacto
+      </button>
+
+      <button class="nav-link" data-target="centros">
+        Centros de atención
+      </button>
+
+      <button class="nav-link" data-target="evaluacion">
+        Evaluación
+      </button>
+
+      <button class="nav-link" data-target="orientacion">
+        Orientación EduSex
+      </button>
+
+      <button class="nav-link d-none" id="adminMenu" data-target="administracion">
+        Administración
+      </button>
+
+    </nav>
+
+    <!-- NORMATIVA -->
+    <section class="module" id="normativa">
+
+      <h2>Normativa e información institucional</h2>
+
+      <div class="row g-3">
+
+        <article class="col-md-6">
+          <div class="card h-100 p-3">
+            <h3>Derechos sexuales y reproductivos</h3>
+
+            <p>
+              Todas las personas tienen derecho a recibir información clara,
+              científica y sin discriminación; a la privacidad; a tomar
+              decisiones libres e informadas; y a recibir atención de salud respetuosa.
+            </p>
+
+            <p>
+              El consentimiento debe ser libre y puede retirarse.
+              Nadie debe presionar, amenazar o controlar las decisiones de otra persona.
+            </p>
+            <p>
+              También puedes consultar la siguiente liga para conocer un poco más
+            </p>
+            <a class="boton" target="_blank" rel="noopener noreferrer"
+              href="https://www.gob.mx/salud/documentos/derechos-sexuales-y-reproductivos?state=published "> 
+              Conoce más
+            </a>
+          </div>
+        </article>
+
+        <article class="col-md-6">
+          <div class="card h-100 p-3">
+            <h3>Proyecto de vida y bienestar</h3>
+
+            <p>
+              Un embarazo temprano puede generar necesidades de atención médica,
+              apoyo emocional, acompañamiento familiar y ajustes para continuar
+              los estudios. Cada situación es distinta y merece respeto,
+              atención oportuna y ausencia de estigmas.
+            </p>
+
+            <p>
+              La escuela, los servicios de salud y las redes de apoyo pueden
+              ayudar a mantener las metas personales y educativas.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="mt-4">Fuentes institucionales para consultar</h3>
+
+      <ul>
+        <li>
+          <a href="https://citas-imss.correodehoy.com.mx/villa-victoria/" target="_blank" rel="noopener"> Clínia Villa Victoria</a>
+        </li> 
+        <li>
+          <a href="https://www.inegi.org.mx/" target="_blank" rel="noopener">
+            INEGI
+          </a>: estadísticas demográficas y sociales.
+        </li>
+
+        <li>
+          <a href="https://salud.edomex.gob.mx/" target="_blank" rel="noopener">
+            Secretaría de Salud del Estado de México
+          </a>: servicios e información estatal.
+        </li>
+
+        <li>
+          <a href="https://www.imssbienestar.gob.mx/" target="_blank" rel="noopener">
+            IMSS-Bienestar
+          </a>: información sobre servicios de salud.
+        </li>
+
+        <li>
+          <a href="https://www.gob.mx/salud/cnegsr" target="_blank" rel="noopener">
+            Centro Nacional de Equidad de Género y Salud Reproductiva
+          </a>.
+        </li>
+      </ul>
+
+      <div class="notice">
+      </div>
+
+    </section>
+
+    <!-- MITOS Y REALIDADES -->
+    <section class="module d-none" id="mitos">
+
+      <h2>Mitos y realidades</h2>
+      <p>Selecciona una afirmación para conocer la respuesta.</p>
+
+      <div id="listaMitos" class="row g-3"></div>
+
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="module d-none" id="estadisticas">
+
+      <h2>Estadísticas e impacto</h2>
+
+      <p>
+        Este módulo permite documentar datos verificables sobre embarazo adolescente.
+        Para cada dato registra fuente, año, territorio, edad y variable medida.
+      </p>
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered bg-white">
+
+          <thead>
+            <tr>
+              <th>Variable que conviene analizar</th>
+              <th>Qué revisar</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Edad</td>
+              <td>Grupo de edad y año de referencia.</td>
+            </tr>
+
+            <tr>
+              <td>Territorio</td>
+              <td>Municipio, localidad o ámbito estatal; no mezclar escalas geográficas.</td>
+            </tr>
+
+            <tr>
+              <td>Escolaridad</td>
+              <td>Nivel educativo y continuidad escolar, si la fuente lo publica.</td>
+            </tr>
+
+            <tr>
+              <td>Condiciones socioeconómicas</td>
+              <td>Acceso a servicios, condiciones del hogar y otras variables disponibles.</td>
+            </tr>
+
+            <tr>
+              <td>Atención en salud</td>
+              <td>Acceso a orientación, servicios amigables y atención prenatal.</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p>
+        <strong>Importante:</strong>
+        una asociación estadística no demuestra por sí sola que una variable
+        sea la causa de un embarazo.
+      </p>
+
+      <p>
+        <a href="https://www.inegi.org.mx/" target="_blank" rel="noopener">
+          Consultar INEGI
+        </a>
+        ·
+        <a href="https://salud.edomex.gob.mx/" target="_blank" rel="noopener">
+          Consultar Salud Edomex
+        </a>
+      </p>
+
+    </section>
+
+    <!-- CENTROS DE ATENCIÓN -->
+    <section class="module d-none" id="centros">
+
+      <h2>Centros de atención médica</h2>
+
+      <p>
+        Consulta el directorio oficial para confirmar dirección, horarios,
+        servicios y atención para adolescentes. Llama antes de acudir,
+        ya que los servicios pueden cambiar.
+      </p>
+
+      <div class="card p-3">
+
+        <h3>Buscar servicios en Villa Victoria</h3>
+
+        <p>
+          Abre una búsqueda de centros de salud en el mapa.
+          Verifica que el establecimiento y sus datos estén actualizados.
+        </p>
+
+        <a class="btn btn-primary align-self-start"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/centros+de+salud+Villa+Victoria+Estado+de+Mexico/">
+
+          Ver centros en el mapa
+
+        </a>
+
+        <hr>
+
+        <a href="https://www.imssbienestar.gob.mx/" target="_blank" rel="noopener">
+          Directorio e información de IMSS-Bienestar
+        </a>
+
+        <a href="https://salud.edomex.gob.mx/" target="_blank" rel="noopener">
+          Secretaría de Salud del Estado de México
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- EVALUACIÓN -->
+    <section class="module d-none" id="evaluacion">
+
+      <h2>Evaluación de conocimientos</h2>
+
+      <p>Contesta las preguntas y revisa tu retroalimentación.</p>
+
+      <form id="quizForm">
+
+        <div id="preguntasQuiz"></div>
+
+        <button class="btn btn-primary mt-3" type="submit">
+          Calificar evaluación
+        </button>
+
+      </form>
+
+      <div id="resultadoQuiz" class="mt-3" aria-live="polite"></div>
+
+    </section>
+
+    <!-- ORIENTACIÓN -->
+    <section class="module d-none" id="orientacion">
+
+      <h2>Orientación educativa EduSex</h2>
+
+      <p>
+        Selecciona un tema para ver información general.
+        No escribas nombres, direcciones, teléfonos ni datos personales.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mb-3" id="temasChat">
+
+        <button class="btn btn-outline-primary" data-answer="consentimiento">
+          Consentimiento
+        </button>
+
+        <button class="btn btn-outline-primary" data-answer="metodos">
+          Métodos anticonceptivos
+        </button>
+
+        <button class="btn btn-outline-primary" data-answer="ayuda">
+          ¿Dónde pedir orientación?
+        </button>
+
+        <button class="btn btn-outline-primary" data-answer="presion">
+          Presión de pareja
+        </button>
+
+      </div>
+
+      <div id="respuestaChat" class="notice" aria-live="polite">
+        Elige un tema para consultar información.
+      </div>
+
+      <p class="small text-muted mt-3">
+      </p>
+
+    </section>
+
+    <!-- ADMINISTRACIÓN -->
+    <section class="module d-none" id="administracion">
+
+      <h2>Panel de administrador</h2>
+
+      <p>
+        Acceso reservado a cuentas cuyo rol haya sido asignado
+        desde el panel seguro de Supabase.
+      </p>
+
+      <div class="notice">
+        La administración de usuarios y permisos se realiza en Supabase.
+        No se permite que una persona cambie su propio rol desde esta página.
+      </div>
+
+      <a class="btn btn-outline-primary"
+         href="https://supabase.com/dashboard"
+         target="_blank"
+         rel="noopener">
+
+        Abrir panel de Supabase
+
+      </a>
+
+    </section>
+
+  </div>
+
+  <div id="avisoAcceso" class="card p-4 text-center">
+
+    <h2>Contenido educativo protegido</h2>
+
+    <p>
+      Para consultar los módulos, inicia sesión o crea una cuenta.
+    </p>
+
+    <a class="btn btn-primary align-self-center" href="login.html">
+      Ingresar o registrarme
+    </a>
+
+  </div>
+
+</main>
+
+<footer class="text-center py-4 mt-5">
+  <strong>CECyTEM · Plantel Villa Victoria</strong><br>
+  Proyecto educativo EduSex · Información para aprender y tomar decisiones informadas.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

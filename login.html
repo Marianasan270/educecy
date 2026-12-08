@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Acceso | EduSex CECyTEM</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body class="login-page">
+
+<header class="site-header">
+  <div class="container py-3">
+    <a class="text-white text-decoration-none" href="index.html">
+      <strong>CECyTEM</strong> · EduSex · Plantel Villa Victoria
+    </a>
+  </div>
+</header>
+
+<main class="container py-5">
+
+  <div class="login-card mx-auto">
+
+    <h1 class="h3 text-center">Bienvenido a EduSex</h1>
+
+    <p class="text-center text-muted">
+      Inicia sesión o crea tu cuenta.
+    </p>
+
+    <div class="d-flex gap-2 mb-3">
+
+      <button class="btn btn-primary flex-fill"
+              id="mostrarLogin"
+              type="button">
+
+        Iniciar sesión
+
+      </button>
+
+      <button class="btn btn-outline-primary flex-fill"
+              id="mostrarRegistro"
+              type="button">
+
+        Crear cuenta
+
+      </button>
+
+    </div>
+
+    <!-- FORMULARIO DE INICIO DE SESIÓN -->
+    <form id="loginForm">
+
+      <label class="form-label" for="loginEmail">
+        Correo electrónico
+      </label>
+
+      <input class="form-control mb-3"
+             id="loginEmail"
+             type="email"
+             autocomplete="email"
+             required>
+
+      <label class="form-label" for="loginPassword">
+        Contraseña
+      </label>
+
+      <input class="form-control mb-3"
+             id="loginPassword"
+             type="password"
+             autocomplete="current-password"
+             minlength="8"
+             required>
+
+      <button class="btn btn-primary w-100" type="submit">
+        Entrar
+      </button>
+
+    </form>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <form id="registroForm" class="d-none">
+
+      <label class="form-label" for="nombre">
+        Nombre
+      </label>
+
+      <input class="form-control mb-3"
+             id="nombre"
+             maxlength="80"
+             autocomplete="name"
+             required>
+
+      <label class="form-label" for="registroEmail">
+        Correo electrónico
+      </label>
+
+      <input class="form-control mb-3"
+             id="registroEmail"
+             type="email"
+             autocomplete="email"
+             required>
+
+      <label class="form-label" for="registroPassword">
+        Contraseña (mínimo 8 caracteres)
+      </label>
+
+      <input class="form-control mb-3"
+             id="registroPassword"
+             type="password"
+             autocomplete="new-password"
+             minlength="8"
+             required>
+
+      <button class="btn btn-primary w-100" type="submit">
+        Crear cuenta
+      </button>
+
+    </form>
+
+    <div id="mensajeAcceso"
+         class="mt-3"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">
+      No compartas tu contraseña. Usa un correo al que tengas acceso
+      para confirmar el registro si la verificación está activada.
+    </p>
+
+  </div>
+
+</main>
+<footer>
+    <p>
+        Sandi Jimena Garcia Savano
+        Fernanda Noemi Nieto Alamillo
+        Jimena Sánchez Arriaga
+        Roberto Carlos S+anchez Bernal
+        Karla Fernanda Sánchez Sánchez
+        Mariana Sánchez Sánchez 
+        Yoguel Jairo Segundo Rosario 
+        Stephanie Nicole Silverio Munguia
+    </p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+
+</body>
+</html>

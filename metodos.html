@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Métodos anticonceptivos | EduSex</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+
+        .icono {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .imagen-metodo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            background: #F5FAF5;
+            border: 1px solid #D8E8D9;
+            border-top: 4px solid #A8D5B5;
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+        }
+
+        .tarjeta h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #6B9B78;
+        }
+
+        .tarjeta p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .encabezado-metodos {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .encabezado-metodos h1 {
+            color: #6B9B78;
+        }
+
+        .aviso {
+            background: #E5F1E6;
+            border-left: 5px solid #6B9B78;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 20px;
+        }
+
+        .multimedia {
+            padding: 20px;
+            text-align: center;
+            background: #F3F8F3;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .multimedia h3 {
+            color: #6B9B78;
+            margin-bottom: 15px;
+        }
+
+        .multimedia .boton {
+            margin: 8px;
+        }
+
+        .boton-secundario {
+            background: #527F60;
+        }
+
+        @media (max-width: 576px) {
+
+            .icono {
+                height: 160px;
+            }
+
+            .tarjeta h3 {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="menu" aria-label="Navegación principal">
+
+        <a href="index.html">Inicio</a>
+        <a href="informacion.html">¿Qué es?</a>
+        <a href="metodos.html">Métodos anticonceptivos</a>
+        <a href="campaña.html">Campaña</a>
+        <a href="galeria.html">Galería</a>
+        <a href="chatbot.html">Chatbot</a>
+
+    </nav>
+
+    <main>
+
+        <section class="seccion fondo" id="metodos">
+
+            <!-- ENCABEZADO -->
+            <div class="encabezado-metodos">
+
+                <p class="etiqueta">INFORMACIÓN Y PREVENCIÓN</p>
+
+                <h1>Métodos anticonceptivos</h1>
+
+                <p>
+                    Existen diferentes opciones para prevenir un embarazo.
+                    Conoce sus características y consulta a un profesional
+                    de salud para recibir orientación.
+                </p>
+
+            </div>
+
+            <!-- TARJETAS DE MÉTODOS -->
+            <div class="tarjetas">
+
+                <!-- PASTILLAS -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="pastillas.png"
+                             alt="Pastillas anticonceptivas"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Pastillas anticonceptivas</h3>
+
+                    <p>
+                        Son medicamentos orales que contienen hormonas
+                        y se toman siguiendo un horario indicado para
+                        prevenir el embarazo.
+                    </p>
+
+                </article>
+
+                <!-- DIU -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="diu.png"
+                             alt="Dispositivo intrauterino DIU"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Dispositivo intrauterino (DIU)</h3>
+
+                    <p>
+                        Es un dispositivo pequeño con forma de T que
+                        coloca un profesional de salud en el útero.
+                        Puede ser de cobre o hormonal.
+                    </p>
+
+                </article>
+
+                <!-- INYECCIONES -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="inyeccion.png"
+                             alt="Inyección anticonceptiva"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Inyecciones anticonceptivas</h3>
+
+                    <p>
+                        Son medicamentos inyectables que contienen
+                        hormonas. Su aplicación puede ser mensual
+                        o cada tres meses, según el tipo.
+                    </p>
+
+                </article>
+
+                <!-- PARCHES -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="parches.png"
+                             alt="Parche anticonceptivo"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Parches anticonceptivos</h3>
+
+                    <p>
+                        Son parches adhesivos que se colocan sobre
+                        la piel y liberan hormonas para prevenir
+                        el embarazo.
+                    </p>
+
+                </article>
+
+                <!-- CONDONES -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="condones.png"
+                             alt="Condón externo e interno"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Condón externo e interno</h3>
+
+                    <p>
+                        Son métodos de barrera que ayudan a prevenir
+                        el embarazo. También reducen el riesgo de
+                        muchas infecciones de transmisión sexual (ITS).
+                    </p>
+
+                </article>
+
+                <!-- DIAFRAGMA -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="diagramas.png"
+                             alt="Diafragma anticonceptivo"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Diafragma</h3>
+
+                    <p>
+                        Es una copa flexible que se coloca dentro
+                        de la vagina para cubrir el cuello uterino.
+                        Se utiliza junto con espermicida.
+                    </p>
+
+                </article>
+
+                <!-- ESPONJA -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="esponja.png"
+                             alt="Esponja anticonceptiva"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Esponja anticonceptiva</h3>
+
+                    <p>
+                        Es un método que se coloca dentro de la vagina
+                        y contiene espermicida para ayudar a prevenir
+                        el embarazo.
+                    </p>
+
+                </article>
+
+                <!-- OPERACIÓN FEMENINA -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="operacionfemenina.png"
+                             alt="Ilustración de esterilización femenina"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Esterilización femenina</h3>
+
+                    <p>
+                        Es un procedimiento quirúrgico permanente
+                        que bloquea o interrumpe las trompas de Falopio
+                        para prevenir el embarazo.
+                    </p>
+
+                </article>
+
+                <!-- VASECTOMÍA -->
+                <article class="tarjeta metodo">
+
+                    <div class="icono">
+                        <img src="operacionmasculina.png"
+                             alt="Ilustración de vasectomía"
+                             class="imagen-metodo">
+                    </div>
+
+                    <h3>Vasectomía</h3>
+
+                    <p>
+                        Es un procedimiento quirúrgico permanente
+                        que interrumpe el paso de los espermatozoides
+                        a través de los conductos deferentes.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <!-- AVISO IMPORTANTE -->
+            <div class="aviso">
+
+                <h3>⚠️ Información importante</h3>
+
+                <p>
+                    Los métodos anticonceptivos tienen diferentes niveles
+                    de eficacia y características. Ningún método hormonal
+                    protege contra las infecciones de transmisión sexual.
+                </p>
+
+                <p>
+                    El condón es una opción que ayuda a prevenir tanto
+                    embarazos como muchas infecciones de transmisión sexual.
+                    Consulta a un profesional de salud para recibir
+                    información confiable.
+                </p>
+
+            </div>
+
+            <!-- RECURSOS EDUCATIVOS -->
+            <div class="multimedia">
+
+                <h3>Videos y recursos educativos</h3>
+
+                <p>
+                    También puedes consultar la sigiente liga
+                    para conocer más sobre los metodos anticonceptivos.
+                </p>
+                <a class="boton"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://www.reproduccionasistida.org/metodos-anticonceptivos/   ">
+
+                    metodos-anticonceptivos
+
+                </a>
+
+                <p>
+                    Consulta las siguientes fuentes para aprender más
+                    sobre salud sexual y reproductiva.
+                </p>
+
+                <a class="boton"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://www.who.int/es/health-topics/sexual-health">
+
+                    Organización Mundial de la Salud
+
+                </a>
+
+                <a class="boton boton-secundario"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://insp.mx/conversaciones-de-salud-publica/el-embarazo-en-adolescentes-y-la-desigualdad-social-mas-alla-de-la-promocion-de-anticonceptivos-y-el-acceso-a-los-servicios-de-salud">
+
+                    Instituto Nacional de Salud Pública
+
+                </a>
+
+                <a class="boton boton-secundario"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://www.youtube.com/watch?v=zn5iDGjJE_I">
+
+                    Video educativo
+
+                </a>
+
+                <a class="boton boton-secundario"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://insteractua.ins.gob.pe/el-embarazo-en-la-adolescencia/">
+
+                    Infografía educativa
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <h2>EduSex</h2>
+
+        <p>CECyTEM Plantel Villa Victoria</p>
+
+        <p>Proyecto educativo de información y prevención.</p>
+
+    </footer>
+
+</body>
+</html>

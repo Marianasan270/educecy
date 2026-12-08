@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot EduSex</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body { 
+      background:  #f2f6fc;
+      font-family: Arial, sans-serif;
+    }
+    .encabezado-chat { 
+      background: linear-gradient(120deg,#8dbca8,#c5e4d2); 
+      color:#173b2d; 
+      padding:24px 12px; 
+      text-align:center;
+      position: relative; 
+    }
+    .chat-contenedor { 
+      max-width:850px; 
+      margin:32px auto; 
+      background:white; 
+      border-radius:16px; 
+      overflow:hidden; 
+      box-shadow:0 5px 22px #203c3018; 
+    }
+    .chat-cabecera { 
+      padding:18px; 
+      text-align:center; 
+      background:#e0f0e7; 
+      color:#244b3b; 
+    }
+    .logo-chat {
+    position: absolute;
+    top: 10px;
+    left: 300px;
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+    #mensajes { 
+      height: min(52vh, 480px); 
+      min-height:300px; 
+      overflow-y:auto; 
+      padding:18px; 
+      display:flex; 
+      flex-direction:column; 
+      gap:12px; 
+      background:#fbfdfc; 
+    }
+    .burbuja { 
+      max-width:90%; 
+      padding:12px 15px; 
+      border-radius:14px; 
+      white-space:pre-wrap; 
+      overflow-wrap:anywhere; 
+      line-height:1.55; }
+    .burbuja.bot { 
+      align-self:flex-start; 
+      background:#e9f2ff; 
+      color:#202b36; 
+    }
+    .burbuja.usuario { 
+      align-self:flex-end; 
+      background:#d7eddf; 
+      color:#183a2b; }
+    .etiqueta { 
+      font-size:.75rem; 
+      font-weight:bold; 
+      display:block; 
+      margin-bottom:4px; 
+    }
+    .zona-entrada { 
+      padding:15px; 
+      border-top:1px solid #e3ece6; 
+    }
+    #estado { 
+      font-size:.9rem; 
+      color:#53675c; 
+      min-height:1.4em; 
+      padding:0 16px 10px; 
+    }
+    .nota { 
+      max-width:850px; 
+      margin:0 auto 28px; 
+      font-size:.9rem; 
+      color:#52645a; 
+    }
+  </style>
+</head>
+<body>
+  <header class="encabezado-chat">
+
+    <img src="cecytoestidioso.png" alt="Logo CECyTEM" class="logo-chat">
+
+    <h1>CECyTEM</h1>
+    <p class="mb-0">EduSex · Información y prevención del embarazo adolescente</p>
+
+  </header>
+
+  <nav class="menu" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="informacion.html">¿Qué es?</a>
+    <a href="metodos.html">Métodos anticonceptivos</a>
+    <a href="campaña.html">Campaña</a>
+    <a href="galeria.html">Galería</a>
+  </nav>
+
+  <main class="container">
+    <section class="chat-contenedor" aria-label="Chat educativo">
+      <div class="chat-cabecera">
+        <h2 class="h4 mb-1">🤖 Asistente EduSex</h2>
+        <p class="mb-0"></p>
+      </div>
+      <div id="mensajes" aria-live="polite">
+        <div class="burbuja bot"><span class="etiqueta">EduSex</span>¡Hola! Puedo ayudarte con preguntas educativas sobre embarazo adolescente, pubertad, anticonceptivos, consentimiento, salud sexual y reproductiva. Mis respuestas son informativas y no sustituyen la atención de personal de salud.</div>
+      </div>
+      <div id="estado" role="status"></div>
+      <div class="zona-entrada">
+        <form id="formulario" class="d-flex gap-2">
+          <input id="pregunta" class="form-control" type="text" maxlength="2000" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta" autocomplete="off" required>
+          <button id="enviar" class="btn btn-success" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+    <p class="nota">Aviso: la IA puede equivocarse. Para una decisión médica personal, consulta a personal de salud. Si estás en peligro o alguien te presiona o te hace daño, busca ayuda de una persona adulta de confianza o de servicios de emergencia.</p>
+  </main>
+
+  <footer><p>CECyTEM Plantel Villa Victoria · Proyecto educativo EduSex</p></footer>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const entrada = document.getElementById("pregunta");
+    const mensajes = document.getElementById("mensajes");
+    const estado = document.getElementById("estado");
+    const botonEnviar = document.getElementById("enviar");
+    const historial = [];
+
+    // Banco de 50 preguntas frecuentes. Funciona incluso sin conexión a una API.
+    const preguntasFrecuentes = [
+      { palabras:["hola","buenos dias","buenas tardes","buenas noches","saludos"], respuesta:"¡Hola! Soy EduSex. Puedo orientarte sobre embarazo adolescente, prevención, anticonceptivos, consentimiento y salud sexual. ¿Qué te gustaría saber?" },
+      { palabras:["que es el embarazo adolescente","embarazo adolescente","embarazo en adolescentes"], respuesta:"Se llama embarazo adolescente al embarazo que ocurre durante la adolescencia, etapa que suele abarcar de los 10 a los 19 años. Puede implicar necesidades especiales de atención médica, apoyo emocional y continuidad escolar." },
+      { palabras:["que es la adolescencia","adolescencia"], respuesta:"La adolescencia es una etapa de transición entre la niñez y la adultez. Incluye cambios físicos, emocionales y sociales, y cada persona los vive a su propio ritmo." },
+      { palabras:["causas del embarazo","por que ocurre","porque ocurre"], respuesta:"Puede relacionarse con falta de educación sexual, dificultad para acceder a anticonceptivos, uso incorrecto de estos, presión de pareja, violencia sexual o falta de servicios de salud accesibles. No se debe culpar ni estigmatizar a quien está embarazada." },
+      { palabras:["consecuencias del embarazo adolescente","consecuencias"], respuesta:"Puede afectar la salud, el bienestar emocional, la economía familiar y la continuidad escolar. Los riesgos dependen de la edad, la salud y el acceso a atención prenatal y apoyo. La atención médica temprana es importante." },
+      { palabras:["como prevenir un embarazo","prevenir un embarazo","prevencion"], respuesta:"La prevención incluye educación sexual confiable, conocer los anticonceptivos, usar correctamente el método elegido, poder decidir sin presión y acudir a servicios de salud. La abstinencia también evita el embarazo cuando no hay relaciones sexuales con posibilidad de embarazo." },
+      { palabras:["metodos anticonceptivos","tipos de anticonceptivos"], respuesta:"Hay métodos de barrera como el condón, métodos hormonales como pastillas, parche, anillo e implante, y dispositivos intrauterinos (DIU). La elección depende de las necesidades y la salud de cada persona; personal de salud puede orientar." },
+      { palabras:["condon","preservativo"], respuesta:"El condón es un método de barrera. Si se usa correctamente en cada relación sexual, ayuda a prevenir el embarazo y reduce el riesgo de muchas infecciones de transmisión sexual (ITS). Revisa la fecha de caducidad y las instrucciones del empaque." },
+      { palabras:["pastillas anticonceptivas","pildora anticonceptiva"], respuesta:"Las pastillas anticonceptivas contienen hormonas y deben tomarse siguiendo las indicaciones del producto o del profesional de salud. No protegen contra las ITS; el condón ayuda a reducir ese riesgo." },
+      { palabras:["implante anticonceptivo","implante"], respuesta:"El implante es una varilla pequeña que personal capacitado coloca bajo la piel del brazo. Libera hormona y previene el embarazo durante varios años, según el producto. No protege contra las ITS." },
+      { palabras:["diu","dispositivo intrauterino"], respuesta:"El DIU es un dispositivo que coloca personal de salud dentro del útero. Hay DIU de cobre y hormonales; pueden ofrecer anticoncepción de larga duración. No protegen contra las ITS." },
+      { palabras:["inyeccion anticonceptiva","inyeccion"], respuesta:"La inyección anticonceptiva es un método hormonal que se aplica con cierta periodicidad, según el tipo. Un profesional de salud puede explicar el calendario, posibles efectos y si es adecuada para la persona." },
+      { palabras:["parche anticonceptivo","parche"], respuesta:"El parche anticonceptivo libera hormonas a través de la piel y se cambia siguiendo un calendario específico. No protege contra las ITS; consulta las instrucciones y a personal de salud." },
+      { palabras:["anticoncepcion de emergencia","pastilla del dia siguiente","pildora de emergencia"], respuesta:"La anticoncepción de emergencia puede reducir la posibilidad de embarazo después de una relación sin protección o de una falla del método. Funciona mejor cuanto antes se utilice y hay distintas opciones. Busca orientación de una farmacia o servicio de salud; no interrumpe un embarazo ya establecido." },
+      { palabras:["cuando hacer prueba de embarazo","prueba de embarazo","test de embarazo"], respuesta:"Una prueba de embarazo suele ser más fiable desde el primer día de retraso menstrual. Si no sabes cuándo debía llegar el periodo, una prueba puede hacerse aproximadamente 21 días después de la relación sin protección. Sigue las instrucciones y consulta a un servicio de salud si hay dudas." },
+      { palabras:["sintomas de embarazo","signos de embarazo"], respuesta:"Algunos signos pueden ser retraso menstrual, náuseas, cansancio o sensibilidad en los senos, pero también pueden deberse a otras causas. La forma de comprobarlo es realizar una prueba de embarazo y buscar orientación médica." },
+      { palabras:["retraso menstrual","no me baja","periodo retrasado"], respuesta:"Un retraso puede ocurrir por embarazo, estrés, cambios hormonales, enfermedad u otras causas. Si hubo posibilidad de embarazo, considera hacerte una prueba siguiendo sus instrucciones y consulta a personal de salud si el retraso continúa o te preocupa." },
+      { palabras:["infecciones de transmision sexual","its","enfermedades sexuales"], respuesta:"Las ITS son infecciones que pueden transmitirse durante el contacto sexual. Algunas no producen síntomas. El uso correcto del condón, las pruebas cuando corresponden y la atención médica ayudan a prevenirlas y tratarlas." },
+      { palabras:["vih","sida"], respuesta:"El VIH es un virus que afecta el sistema inmunitario; el sida es una etapa avanzada de la infección sin tratamiento. Las pruebas permiten detectarlo y los tratamientos actuales ayudan a controlar el VIH. Busca información y pruebas en servicios de salud confiables." },
+      { palabras:["consentimiento","que es consentir"], respuesta:"El consentimiento es una decisión libre, clara e informada. Se puede retirar en cualquier momento. El silencio, el miedo, la presión, la intoxicación o no poder decidir no significan consentimiento." },
+      { palabras:["presion de pareja","me esta presionando","presion para tener relaciones"], respuesta:"No tienes que hacer nada que no quieras. Una pareja debe respetar tus límites y tu decisión. Si te sientes presionada/o, habla con una persona adulta de confianza o con personal de orientación o salud." },
+      { palabras:["violencia sexual","abuso sexual"], respuesta:"La violencia sexual nunca es culpa de quien la vive. Busca un lugar seguro y cuéntaselo a una persona adulta de confianza o a un servicio profesional. Si existe peligro inmediato, contacta los servicios de emergencia de tu localidad." },
+      { palabras:["como hablar con mis padres","hablar con mis papas","decirle a mi familia"], respuesta:"Puedes elegir un momento tranquilo y comenzar diciendo qué necesitas: que te escuchen sin juzgar y te ayuden a encontrar información o atención de salud. Si no te sientes segura/o hablando con tu familia, busca otra persona adulta de confianza." },
+      { palabras:["embarazo y escuela","seguir estudiando","dejar la escuela"], respuesta:"Un embarazo no significa que una persona deba abandonar sus estudios. Puede necesitar apoyos, ajustes y orientación. Habla con la escuela, una persona de confianza y servicios sociales o de salud para conocer las opciones disponibles." },
+      { palabras:["apoyo emocional","me siento mal","tengo miedo"], respuesta:"Es comprensible sentir muchas emociones cuando existe una preocupación por el embarazo o la salud sexual. No tienes que resolverlo sola/o. Habla con alguien de confianza o con un profesional de salud que pueda escucharte sin juzgar." },
+      { palabras:["embarazo en menores de 15","menor de 15 embarazada"], respuesta:"Un embarazo a una edad muy temprana requiere atención médica pronta y apoyo seguro. Si esto te ocurre a ti o a alguien que conoces, cuéntaselo cuanto antes a una persona adulta de confianza y a personal de salud. Si hubo abuso o presión, busca ayuda inmediata." },
+      { palabras:["aborto","interrupcion del embarazo"], respuesta:"Las opciones durante un embarazo dependen de la situación, la salud y las leyes del lugar. Es importante recibir información médica confiable, sin presión ni amenazas, de un servicio de salud autorizado. Este chatbot no puede determinar qué opción es adecuada para una persona." },
+      { palabras:["adopcion","dar en adopcion"], respuesta:"La adopción es una opción que algunas personas consideran durante un embarazo o después del nacimiento. Las reglas y los apoyos dependen del lugar. Busca asesoría de servicios sociales o profesionales autorizados y evita tomar decisiones bajo presión." },
+      { palabras:["atencion prenatal","control prenatal"], respuesta:"La atención prenatal consiste en consultas durante el embarazo para vigilar la salud de la persona embarazada y del bebé, detectar riesgos y recibir orientación. Conviene comenzar cuanto antes tras confirmar el embarazo." },
+      { palabras:["alimentacion durante el embarazo","comer embarazada"], respuesta:"Durante el embarazo suele recomendarse una alimentación variada y segura, hidratación y orientación sobre vitaminas como el ácido fólico. Las necesidades dependen de cada persona, así que consulta a personal de salud y no tomes suplementos o medicamentos sin orientación." },
+      { palabras:["ejercicio durante el embarazo","actividad fisica embarazada"], respuesta:"La actividad física puede ser adecuada para muchas personas embarazadas, pero depende de su salud y de posibles complicaciones. Consulta al profesional que lleva el embarazo antes de iniciar o cambiar una rutina." },
+      { palabras:["fumar durante el embarazo","alcohol durante el embarazo","drogas durante el embarazo"], respuesta:"El tabaco, el alcohol y otras sustancias pueden aumentar riesgos durante el embarazo. Lo más seguro es pedir apoyo médico para evitarlos y no suspender medicamentos recetados sin consultar al profesional que los indicó." },
+      { palabras:["mitos del embarazo","mitos"], respuesta:"Hay muchos mitos sobre el embarazo. No se puede confirmar un embarazo por la forma del abdomen, antojos o comentarios de otras personas. Las pruebas de embarazo y la atención de salud son fuentes más fiables." },
+      { palabras:["fertilidad","quedar embarazada"], respuesta:"La posibilidad de embarazo depende de factores como el momento del ciclo y la exposición a espermatozoides, pero no siempre se puede predecir con exactitud. Si quieres evitar un embarazo, consulta opciones anticonceptivas fiables y usa correctamente el método elegido." },
+      { palabras:["ovulacion","ovular"], respuesta:"La ovulación es cuando un ovario libera un óvulo. Suele ocurrir aproximadamente una vez por ciclo, pero el momento puede variar y es difícil calcularlo con precisión solo con un calendario. No confíes únicamente en una aplicación para evitar el embarazo." },
+      { palabras:["ciclo menstrual","menstruacion","regla"], respuesta:"El ciclo menstrual cuenta desde el primer día de una menstruación hasta el día anterior a la siguiente. La duración y el flujo varían entre personas y pueden cambiar durante la adolescencia. Consulta a personal de salud si tienes dolor intenso, sangrado muy abundante o preocupación." },
+      { palabras:["pubertad","cambios del cuerpo"], respuesta:"La pubertad trae cambios como crecimiento, vello corporal, cambios en la piel, desarrollo de los senos o cambios en la voz. El ritmo es diferente para cada persona. Si algo te preocupa, puedes hablar con personal de salud." },
+      { palabras:["orientacion sexual","identidad"], respuesta:"Cada persona puede experimentar su identidad y sus sentimientos de manera diferente. Mereces recibir información de salud con respeto, sin burlas ni discriminación. Si tienes dudas, busca un profesional que te escuche y respete." },
+      { palabras:["relacion sana","relaciones saludables"], respuesta:"Una relación sana se basa en respeto, confianza, comunicación y límites. Nadie debe controlar, amenazar, aislar o presionar a la otra persona. Si te sientes insegura/o, busca apoyo." },
+      { palabras:["celos","control de pareja","me revisa el celular"], respuesta:"Los celos no justifican controlar, vigilar, amenazar o aislar a una pareja. Puedes poner límites y pedir apoyo a alguien de confianza. Si temes una reacción violenta, prioriza tu seguridad y busca ayuda profesional." },
+      { palabras:["abstinencia","no tener relaciones"], respuesta:"La abstinencia sexual significa no realizar actividades sexuales que puedan causar embarazo o transmitir ITS. Es una opción válida y evita el embarazo si no hay contacto sexual con posibilidad de embarazo. Nadie debe presionarte para cambiar esa decisión." },
+      { palabras:["doble proteccion","condon y pastillas"], respuesta:"La doble protección suele significar usar condón junto con otro método anticonceptivo. El otro método ayuda a prevenir el embarazo y el condón reduce el riesgo de ITS. Personal de salud puede orientarte sobre el uso correcto." },
+      { palabras:["se rompio el condon","condon roto","se salio el condon"], respuesta:"Si el condón se rompió o se salió, consulta cuanto antes a una farmacia o servicio de salud sobre anticoncepción de emergencia y si necesitas pruebas de ITS. La rapidez importa para algunas opciones. No te culpes; busca orientación confiable." },
+      { palabras:["olvidé la pastilla","olvide la pastilla","olvide tomar anticonceptivo"], respuesta:"Qué hacer depende del tipo de pastilla, cuántas se olvidaron y en qué momento. Revisa el instructivo del medicamento y consulta a un farmacéutico o profesional de salud; puede ser necesario usar un método de respaldo." },
+      { palabras:["eficacia de anticonceptivos","cual es el mas eficaz","mas eficaz"], respuesta:"La eficacia varía según el método y cómo se usa. Implantes y DIU suelen tener tasas de eficacia muy altas porque no dependen del uso diario; otros métodos requieren constancia. El condón también ayuda a reducir el riesgo de ITS. Un profesional puede explicar las diferencias." },
+      { palabras:["efectos secundarios anticonceptivos","efectos secundarios"], respuesta:"Los efectos secundarios dependen del método y de la persona; pueden incluir cambios en el sangrado, náuseas o dolor de cabeza, entre otros. Si los síntomas son intensos o te preocupan, consulta a personal de salud en vez de suspender o cambiar el método sin orientación." },
+      { palabras:["privacidad en el centro de salud","confidencialidad","ir al centro de salud"], respuesta:"Puedes preguntar al servicio de salud cómo manejan la privacidad y qué reglas de confidencialidad aplican a adolescentes en tu localidad. El personal debe explicarte tus opciones y tratarte con respeto." },
+      { palabras:["donde pedir ayuda","donde puedo acudir","centro de salud"], respuesta:"Puedes acudir a un centro de salud, clínica para adolescentes, orientación escolar o una persona adulta de confianza. Para temas médicos personales, el personal sanitario puede valorar tu situación y explicarte opciones seguras." },
+      { palabras:["mi amiga esta embarazada","amiga embarazada","ayudar a alguien embarazada"], respuesta:"Escúchala sin juzgar, pregúntale qué apoyo necesita y acompáñala a buscar atención de salud si ella quiere. Respeta su privacidad y sus decisiones; no difundas su información sin permiso." },
+      { palabras:["mi novio quiere","mi pareja quiere","no quiero tener relaciones"], respuesta:"Tu decisión debe respetarse. No le debes relaciones sexuales a nadie, aunque sea tu pareja. Puedes decir que no y buscar apoyo de alguien de confianza si te presionan o no respetan tus límites." },
+      { palabras:["creo que estoy embarazada","como saber si estoy embarazada","no me ha bajado"], respuesta:"Puedes tener algumos de los sigientes sintomas: - Retraso en tu menstruación. -Náuseas o vómitos. - Sensibilidad o dolor en los senos. - Cansancio o sueño excesivo. - Ganas frecuentes de orinar. - Cambios en el apetito. ¿Cómo puedes confirmarlo? 1. Realiza una prueba de embarazo de farmacia, preferentemente desde el primer día de retraso menstrual. 2. También puedes acudir a un centro de salud para realizarte una prueba de embarazo. 3. Si el resultado es positivo, busca orientación médica para recibir información y atención adecuada" },
+    ];
+
+    function normalizar(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[¿?¡!.,;:]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function buscarRespuestaLocal(pregunta) {
+      const texto = normalizar(pregunta);
+      let mejor = null;
+      let mayorPuntaje = 0;
+      for (const item of preguntasFrecuentes) {
+        let puntaje = 0;
+        for (const palabra of item.palabras) {
+          const clave = normalizar(palabra);
+          if (texto.includes(clave)) puntaje = Math.max(puntaje, clave.split(" ").length + (clave.length / 100));
+        }
+        if (puntaje > mayorPuntaje) { mayorPuntaje = puntaje; mejor = item.respuesta; }
+      }
+      return mejor;
+    }
+
+    function agregarMensaje(texto, tipo) {
+      const burbuja = document.createElement("div");
+      burbuja.className = "burbuja " + tipo;
+      const etiqueta = document.createElement("span");
+      etiqueta.className = "etiqueta";
+      etiqueta.textContent = tipo === "usuario" ? "Tú" : "EduSex";
+      const contenido = document.createElement("div");
+      contenido.textContent = texto;
+      burbuja.append(etiqueta, contenido);
+      mensajes.appendChild(burbuja);
+      mensajes.scrollTop = mensajes.scrollHeight;
+      return burbuja;
+    }
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      const pregunta = entrada.value.trim();
+      if (!pregunta || botonEnviar.disabled) return;
+
+      agregarMensaje(pregunta, "usuario");
+      entrada.value = "";
+      entrada.focus();
+      botonEnviar.disabled = true;
+      estado.textContent = "EduSex está preparando una respuesta...";
+
+      // Primero responde desde las 50 preguntas programadas para funcionar sin servidor.
+      const respuestaLocal = buscarRespuestaLocal(pregunta);
+      if (respuestaLocal) {
+        setTimeout(() => {
+          agregarMensaje(respuestaLocal, "bot");
+          estado.textContent = "Respuesta de la base de preguntas frecuentes.";
+          botonEnviar.disabled = false;
+          entrada.focus();
+        }, 180);
+        return;
+      }
+
+      // Si el proyecto se ejecuta con el servidor y una API configurada, intenta responder preguntas nuevas.
+      historial.push({ role: "user", content: pregunta });
+      try {
+        const respuestaHTTP = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: historial.slice(-12) })
+        });
+        const datos = await respuestaHTTP.json();
+        if (!respuestaHTTP.ok) throw new Error(datos.error || "No se pudo obtener una respuesta.");
+        agregarMensaje(datos.answer, "bot");
+        historial.push({ role: "assistant", content: datos.answer });
+        if (historial.length > 12) historial.splice(0, historial.length - 12);
+        estado.textContent = "";
+      } catch (error) {
+        agregarMensaje("No encontré una respuesta exacta en mis 50 preguntas frecuentes. Puedes reformularla o preguntar sobre embarazo adolescente, métodos anticonceptivos, consentimiento, ITS o prevención. Para preguntas nuevas y variadas, inicia el servidor y configura la clave de API como indica LEEME.txt.", "bot");
+        estado.textContent = "Respuesta local; el asistente ampliado no está conectado.";
+        historial.pop();
+      } finally {
+        botonEnviar.disabled = false;
+        entrada.focus();
+      }
+    });
+  </script>
+</body>
+</html>
